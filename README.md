@@ -3,12 +3,13 @@
 A front-end demo of an e-library where you can find a book by **book title, chapter title, section heading, or anything that happens in the story**.
 
 ## Try it
-- **Online:** open the GitHub Pages link in the repo's *About* box (no install needed).
-- **On your computer:** download the repo, then either double-click `index.html`, or run
-  ```
-  python -m http.server 8765
-  ```
-  and open http://localhost:8765
+```
+git clone https://github.com/cheamenglyzz-spec/AI-Library.git
+cd AI-Library
+python -m http.server 8765
+```
+Then open http://localhost:8765 in Chrome or Edge.
+No Python? Just double-click `index.html`. (No git? Use the green **Code → Download ZIP** button, unzip, and do the same.)
 
 ## What to test
 - Search box + filters (search in: everything / book titles / chapter titles / section headings / story text; category; years)
