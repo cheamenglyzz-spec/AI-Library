@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookNest – e-Library Search Demo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="library-data.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo" id="logo" title="Home">BOOKNEST</div>
+  <nav class="cats" id="cats"></nav>
+  <button class="iconbtn" id="bell" title="Notifications">🔔<span class="dot" id="bellDot" hidden></span></button>
+  <button class="iconbtn" id="themeBtn" title="Dark / light mode">☾</button>
+  <button class="user" id="userBtn"><span class="avatar">S</span><span>Sophia Carter<br><span style="opacity:.8">@sophiacarter</span></span><span style="margin-left:4px">▾</span></button>
+</header>
+
+<div class="pop" id="notifPop" hidden></div>
+<div class="pop" id="userPop" hidden></div>
+
+<div class="layout">
+  <nav class="side" id="side">
+    <button data-view="home" data-tip="Home" class="on">⌂</button>
+    <button data-view="discover" data-tip="Discover all books">◎</button>
+    <button data-view="categories" data-tip="Categories">▦</button>
+    <button data-view="mybooks" data-tip="My books">📖</button>
+    <button data-view="favorites" data-tip="Favorites &amp; saved">♡</button>
+    <button data-view="settings" data-tip="Settings">⚙</button>
+  </nav>
+
+  <main>
+    <div class="searchrow">
+      <label class="search">
+        <span class="muted">⌕</span>
+        <input id="q" placeholder="Which book were you looking for? Title, chapter, or anything in the story…" autocomplete="off">
+        <button class="x" id="clearQ" title="Clear" hidden>✕</button>
+        <kbd>/</kbd>
+      </label>
+      <select class="pill" id="scope" title="Search in">
+        <option value="all">Search everything</option>
+        <option value="book">Book title / author</option>
+        <option value="chapter">Chapter titles</option>
+        <option value="section">Section headings</option>
+        <option value="text">Story &amp; text</option>
+      </select>
+      <select class="pill" id="catSel" title="Category"></select>
+      <select class="pill" id="yearSel" title="Years">
+        <option value="all">All years</option>
+        <option value="ancient">Ancient (before 1000)</option>
+        <option value="early">1000 – 1799</option>
+        <option value="1800s">1800 – 1899</option>
+        <option value="modern">1900 – today</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <section id="view"></section>
+  </main>
+</div>
+
+<!-- reader -->
+<div class="reader" id="reader" hidden>
+  <div class="panel">
+    <div class="rhead">
+      <div class="tl"><div class="ct" id="rTop"></div><div class="ch" id="rTitle"></div></div>
+      <div class="rtools">
+        <select id="rToc" title="Jump to chapter"></select>
+        <button class="round" id="rFontDown" title="Smaller text">A-</button>
+        <button class="round" id="rFontUp" title="Bigger text">A+</button>
+        <button class="round" id="rListen" title="Listen to this chapter">▶</button>
+        <button class="round" id="rPrev" title="Previous chapter">‹</button>
+        <button class="round" id="rNext" title="Next chapter">›</button>
+        <button class="round" id="rClose" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="rprog"><i id="rProg"></i></div>
+    <div class="rbody" id="rBody"></div>
+  </div>
+</div>
+
+<!-- audio player -->
+<div class="player" id="player" hidden>
+  <button class="go solid" id="pPlay" title="Play / pause">❚❚</button>
+  <div class="grow"><div class="tt" id="pTitle"></div><div class="st" id="pSub"></div><div class="bar"><i id="pBar"></i></div></div>
+  <select id="pRate" title="Speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  <button class="round" id="pOpen" title="Open in reader">📖</button>
+  <button class="round" id="pStop" title="Stop">■</button>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
